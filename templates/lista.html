@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contactos</title>
+    <link href="{{ url_for('static', filename='css/output.css') }}" rel="stylesheet">
+</head>
+<body>
+    <div class="mx-auto max-w-4xl p-6">
+        <header class="flex items-center justify-between mb-4">
+            <div>
+                <h1 class="text-2xl font-semibold">Lista de Contactos</h1>
+                <p class="text-sm text-gray-500">Contactos registrados</p>
+            </div>
+            <a class="text-sm text-indigo-600 hover:underline" href="{{ url_for('inicio') }}">Agregar contacto</a>
+        </header>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, msg in messages %}
+              <div class="mb-3 px-3 py-2 rounded text-sm {{ 'bg-red-100 text-red-800' if category == 'error' else 'bg-green-100 text-green-800' }}">{{ msg }}</div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        {% if usuarios %}
+        <div class="overflow-x-auto">
+            <table class="min-w-full text-sm text-left">
+                <thead class="text-gray-700 bg-gray-50">
+                    <tr>
+                        <th class="px-4 py-2">Nombre</th>
+                        <th class="px-4 py-2">Correo</th>
+                        <th class="px-4 py-2">Teléfono</th>
+                        <th class="px-4 py-2">Registrado</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y">
+                    {% for usuario in usuarios %}
+                    <tr>
+                        <td class="px-4 py-2">{{ usuario.name }}</td>
+                        <td class="px-4 py-2">{{ usuario.email }}</td>
+                        <td class="px-4 py-2">{{ usuario.phone or '-' }}</td>
+                        <td class="px-4 py-2">{{ usuario.created_at }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+            <p class="text-sm text-gray-600">No hay contactos registrados aún.</p>
+        {% endif %}
+    </div>
+</body>
+</html>
